@@ -20,7 +20,7 @@ class QuizService {
 
     async getAllQuizzes() {
         return await prisma.quiz.findMany({
-            include: { _count: { select: { questions: true } } },
+            include: { questions: true },
             orderBy: { createdAt: 'desc' }
         })
     }
